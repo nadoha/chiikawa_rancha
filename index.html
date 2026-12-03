@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>당신과 운명인 치이카와 캐릭터</title>
+<script>
+  // 나무위키 문서 제목. 동음이의어·작품 문서로 가는 이름은 문서 제목 그대로 적음.
+  // 카부토무시는 독립 문서가 없고 '카부토무시' 검색이 무관한 가수 싱글 문서로 가서 제외함.
+  const characters = [
+    "치이카와(먼작귀)", "하치와레", "토끼(먼작귀)",
+    "하늘다람쥐(먼작귀)", "쿠리만쥬", "랏코", "시사(먼작귀)",
+    "후루혼야", "데카츠요",
+    "포셰트 갑옷 씨", "아노코"
+  ];
+
+  // 운명은 한 번 정해지면 바뀌지 않음: 처음 뽑은 캐릭터를 브라우저에 저장해두고,
+  // 다음부터는 새로 뽑지 않고 저장된 그 캐릭터로만 이동함.
+  const KEY = "chiikawa_rancha_destiny";
+  let name = null;
+  try { name = localStorage.getItem(KEY); } catch (e) {}
+  if (!name || characters.indexOf(name) === -1) {
+    name = characters[Math.floor(Math.random() * characters.length)];
+    try { localStorage.setItem(KEY, name); } catch (e) {}
+  }
+
+  // replace: 뒤로가기 눌렀을 때 다시 이 페이지로 와서 또 넘어가는 걸 막아줌
+  location.replace("https://namu.wiki/Go?q=" + encodeURIComponent(name));
+</script>
+</head>
+<body>
+</body>
+</html>

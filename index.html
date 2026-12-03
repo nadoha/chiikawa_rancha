@@ -11,7 +11,11 @@
     "치이카와(먼작귀)", "하치와레", "토끼(먼작귀)",
     "하늘다람쥐(먼작귀)", "쿠리만쥬", "랏코", "시사(먼작귀)",
     "후루혼야", "데카츠요",
-    "포셰트 갑옷 씨", "아노코"
+    "포셰트 갑옷 씨", "아노코",
+    "세이렌(먼작귀)", "한잎과 두잎",
+    // 시마지로(섬 아저씨): 독립 문서가 없어 Go가 안 됨(시마지로는 줄무늬 호랑이 문서로 감).
+    // 먼작귀/등장인물 문서의 섬 아저씨 문단으로 직접 연결. 아래는 URL이라 Go를 안 거침.
+    "https://namu.wiki/w/먼작귀/등장인물#s-6.4"
   ];
 
   // 운명은 한 번 정해지면 바뀌지 않음: 처음 뽑은 캐릭터를 브라우저에 저장해두고,
@@ -25,7 +29,12 @@
   }
 
   // replace: 뒤로가기 눌렀을 때 다시 이 페이지로 와서 또 넘어가는 걸 막아줌
-  location.replace("https://namu.wiki/Go?q=" + encodeURIComponent(name));
+  // URL로 된 항목(시마지로)은 Go를 안 거치고 바로 그 문서로 감
+  if (name.indexOf("https://") === 0) {
+    location.replace(name);
+  } else {
+    location.replace("https://namu.wiki/Go?q=" + encodeURIComponent(name));
+  }
 </script>
 </head>
 <body>
